@@ -219,17 +219,11 @@ def test_remote_connection_string(
             """
                 )
             )
-        conn_string = db.container_connection_string(
-            service_alias[0],
-            options={
-                "TrustServerCertificate": "yes",
-                "driver": "ODBC Driver 18 for SQL Server",
-            },
-        )
+        conn_string = db.container_connection_string(service_alias[0], driver="pymssql")
         container = create_and_pull(
             docker_client,
-            "laudio/pyodbc:latest",
-            f'sh -c "pip install sqlalchemy=={sqlalchemy_version} pyodbc && python ./main.py"',
+            "python:3.14",
+            f'sh -c "pip install sqlalchemy=={sqlalchemy_version} pymssql==2.4.8 && python ./main.py"',
             detach=True,
         )
         upload_file(
@@ -266,16 +260,11 @@ def test_remote_connection_string_host(
         """
             )
         )
-    conn_string = db.host_connection_string(
-        options={
-            "TrustServerCertificate": "yes",
-            "driver": "ODBC Driver 18 for SQL Server",
-        }
-    )
+    conn_string = db.host_connection_string(driver="pymssql")
     container = create_and_pull(
         docker_client,
-        "laudio/pyodbc:latest",
-        f'sh -c "pip install sqlalchemy=={sqlalchemy_version} pyodbc && python ./main.py"',
+        "python:3.14",
+        f'sh -c "pip install sqlalchemy=={sqlalchemy_version} pymssql==2.4.8 && python ./main.py"',
         detach=True,
     )
     upload_file(
